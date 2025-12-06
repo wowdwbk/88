@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>88 - 인터랙티브 기획서</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Calm Harmony (Neutral-50 BG, Slate Text, Indigo Accents, with Amber/Blue for Act 4) -->
+    <!-- Application Structure Plan: Single-page scrolling SPA with sticky nav. Updated Title to '88'. Sections: Intro (Logline/Info), Characters (side-by-side cards with toggles), Key Plot (vertical timeline), and Treatment (tabbed interface). -->
+    <!-- Visualization & Content Choices: [Logline -> Styled text block (Inform)], [Basic Info -> Grid cards (Organize)], [Characters -> Cards w/ JS toggles (Interact/Inform)], [Key Plot -> CSS Timeline w/ JS toggles (Organize/Change)], [Treatment -> JS Tabs (Organize/Inform)], [Act 4 Climax -> JS Buttons to toggle text/CSS (Interact/Demonstrate)]. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border: 4px solid #4f46e5;
+            border-radius: 9999px;
+            z-index: 10;
+        }
+        .timeline-line {
+            position: absolute;
+            left: -20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e5e7eb;
+        }
+        .nav-link.active {
+            color: #4f46e5;
+            font-weight: 700;
+        }
+        .treatment-btn.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-neutral-50 text-slate-900 antialiased">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-bold text-indigo-600">88</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#intro" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-indigo-600">소개</a>
+                        <a href="#characters" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-indigo-600">등장인물</a>
+                        <a href="#plot" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-indigo-600">핵심 플롯</a>
+                        <a href="#treatment" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-indigo-600">트리트먼트</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- 1. 소개 (Hero Section) -->
+        <section id="intro" class="py-16 text-center">
+            <!-- Vimeo Video Embed -->
+            <div class="w-full max-w-5xl mx-auto mb-12 aspect-video rounded-xl overflow-hidden shadow-2xl border border-slate-200 bg-black">
+                <iframe src="https://player.vimeo.com/video/1143313542?h=56a1471fc2&badge=0&autopause=0&player_id=0&app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="w-full h-full" title="88 Teaser"></iframe>
+            </div>
+
+            <h1 class="text-6xl font-black text-indigo-600 tracking-tighter">88</h1>
+            <p class="text-2xl font-bold text-slate-500 mt-2 tracking-widest">EIGHTY-EIGHT</p>
+            
+            <div class="mt-8 max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-xl border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">로그라인</h2>
+                <p class="text-lg text-slate-700 leading-relaxed">
+                    좀비들로 봉쇄된 아산병원, <strong>1층에서 11층까지 뚫고 올라가</strong> 백신을 확보하라. 감염된 파트너를 냉동고에 격리하고 임무를 완수한 특수부대원은, 탈출을 위해 치명상을 입은 자신이 아닌 괴력을 가진 파트너를 살리는 <strong>'가장 효율적인 결론'</strong>을 선택한다.
+                </p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-slate-200">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">미션 경로</h3>
+                    <p class="text-slate-700">1F 진입 &rarr; 11F 등반 &rarr; 1F 탈출</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-slate-200">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">러닝타임</h3>
+                    <p class="text-slate-700">88분 (Real-time)</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-slate-200">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">핵심 컨셉</h3>
+                    <p class="text-slate-700">수직 돌파 액션 & 이성적 희생</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 등장인물 (Characters Section) -->
+        <section id="characters" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12">등장인물</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 강민 -->
+                <div class="bg-white rounded-lg shadow-xl border border-slate-200 overflow-hidden">
+                    <div class="p-8">
+                        <span class="text-indigo-600 font-semibold">주인공 / 전략가</span>
+                        <h3 class="text-3xl font-bold text-slate-900 mt-1">강민 (The Strategist)</h3>
+                        <p class="text-slate-600 mt-4">"로마군이 알프스를 넘을 때 뒤를 봤을까? 그냥 올라가는 거야." 1층부터 11층까지 효율적인 전술을 지시한다.</p>
+                        <button class="character-toggle mt-4 text-indigo-600 font-medium" data-target="char-kangmin">
+                            상세 설정 더보기 &rarr;
+                        </button>
+                        <div id="char-kangmin" class="hidden mt-4 pt-4 border-t border-slate-200 text-slate-600">
+                            <p>냉철한 합리주의자. 11층 사투 끝에 다리와 복부에 치명상을 입고, 자신이 다시 1층으로 내려갈 수 없음을 직감한다. 결국 태식에게 백신을 넘기는 것이 임무 완수를 위한 유일한 길임을 계산해낸다.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 태식 -->
+                <div class="bg-white rounded-lg shadow-xl border border-slate-200 overflow-hidden">
+                    <div class="p-8">
+                        <span class="text-indigo-600 font-semibold">파트너 / 생존자</span>
+                        <h3 class="text-3xl font-bold text-slate-900 mt-1">태식 (The Survivor)</h3>
+                        <p class="text-slate-600 mt-4">무식할 정도로 힘이 세다. 강민을 믿고 불도저처럼 층을 뚫고 올라간다.</p>
+                        <button class="character-toggle mt-4 text-indigo-600 font-medium" data-target="char-taesik">
+                            상세 설정 더보기 &rarr;
+                        </button>
+                        <div id="char-taesik" class="hidden mt-4 pt-4 border-t border-slate-200 text-slate-600">
+                            <p>11층에서 감염되어 괴력과 환각을 얻는다. 강민의 희생으로 생존하게 되며, 마지막엔 강민의 시신을 업고 11층에서 1층으로 좀비 떼를 뚫고 내려가는 '분노의 하강'을 담당한다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 핵심 플롯 (Key Plot Timeline) -->
+        <section id="plot" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-16">핵심 플롯 타임라인</h2>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="timeline-line"></div>
+                
+                <!-- Plot Point 1 -->
+                <div class="mb-12">
+                    <div class="relative pl-8 timeline-item">
+                        <h3 class="plot-toggle text-2xl font-bold text-slate-800 cursor-pointer" data-target="plot-1">ACT 1: 지옥으로의 등반 (0-30분)</h3>
+                        <p id="plot-1" class="hidden mt-2 text-slate-600">아산병원 1층 로비 돌파. 엘리베이터 봉쇄로 인해 계단과 에스컬레이터로 11층까지 쉴 새 없이 밀고 올라가는 수직 액션.</p>
+                    </div>
+                </div>
+                
+                <!-- Plot Point 2 -->
+                <div class="mb-12">
+                    <div class="relative pl-8 timeline-item">
+                        <h3 class="plot-toggle text-2xl font-bold text-slate-800 cursor-pointer" data-target="plot-2">ACT 2: 11층의 변수 (30-45분)</h3>
+                        <p id="plot-2" class="hidden mt-2 text-slate-600">목표 층 도착과 동시에 발생한 난전. 태식이 감염됨. 강민은 태식을 11층 냉동고에 격리하고 백신 확보를 위해 이동.</p>
+                    </div>
+                </div>
+
+                <!-- Plot Point 3 -->
+                <div class="mb-12">
+                    <div class="relative pl-8 timeline-item">
+                        <h3 class="plot-toggle text-2xl font-bold text-slate-800 cursor-pointer" data-target="plot-3">ACT 3: 부서진 장난감 (45-70분)</h3>
+                        <p id="plot-3" class="hidden mt-2 text-slate-600">백신 확보 성공, 그러나 강민은 치명상을 입음. 창밖의 까마득한 1층을 보며 하산(Descent) 불가능 판정을 내림.</p>
+                    </div>
+                </div>
+
+                <!-- Plot Point 4 -->
+                <div>
+                    <div class="relative pl-8 timeline-item">
+                        <h3 class="plot-toggle text-2xl font-bold text-slate-800 cursor-pointer" data-target="plot-4">ACT 4: 가장 효율적인 하강 (70-88분)</h3>
+                        <p id="plot-4" class="hidden mt-2 text-slate-600">강민은 태식에게 백신을 주입하고 희생. 정신이 든 태식은 강민을 업고 11층에서 1층을 향해 분노의 질주를 시작함.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 트리트먼트 (Treatment Section) -->
+        <section id="treatment" class="py-16">
+            <h2 class="text-4xl font-bold text-center mb-12">상세 트리트먼트</h2>
+            
+            <div class="bg-white rounded-lg shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Act Buttons -->
+                <div class="flex flex-col md:flex-row border-b border-slate-200">
+                    <button class="treatment-btn flex-1 p-4 font-bold text-slate-600 hover:bg-slate-50 active" data-act="act-1">ACT 1: 지옥으로의 등반</button>
+                    <button class="treatment-btn flex-1 p-4 font-bold text-slate-600 hover:bg-slate-50" data-act="act-2">ACT 2: 11층의 변수</button>
+                    <button class="treatment-btn flex-1 p-4 font-bold text-slate-600 hover:bg-slate-50" data-act="act-3">ACT 3: 부서진 장난감</button>
+                    <button class="treatment-btn flex-1 p-4 font-bold text-slate-600 hover:bg-slate-50" data-act="act-4">ACT 4: 효율적 하강</button>
+                </div>
+                
+                <!-- Act Content -->
+                <div class="p-8 sm:p-10 leading-relaxed">
+                    <div id="act-1" class="treatment-content">
+                        <p>폭우가 쏟아지는 <strong>아산병원 1층 로비</strong>. SWAT 장갑차가 정문을 들이받으며 진입한다. 강민과 태식은 로비를 가득 메운 좀비들을 처리하며 비상계단으로 향한다.</p>
+                        <p class="mt-4">계단을 오르는 사투 중 강민이 말한다. <strong>"태식아, 로마군이 알프스를 넘을 때 어떻게 했는지 알아? 뒤를 안 돌아봤어. 올라가는 것만 생각했지. 그게 효율적이니까."</strong></p>
+                        <p class="mt-4">태식은 도끼로 좀비를 밀쳐내며 대꾸한다. "형, 내려올 땐 어쩌려고? 난 그게 더 걱정이다." 둘은 쉴 새 없이 11층까지 밀고 올라간다.</p>
+                    </div>
+
+                    <div id="act-2" class="treatment-content hidden">
+                        <p>목표 층인 11층 도착. 하지만 바리케이드가 무너지며 변종 좀비들이 쏟아진다. 태식은 강민에게 날아드는 공격을 몸으로 막다 팔을 물린다. 강민은 괴로워하는 태식을 11층 주방 냉동고에 밀어 넣는다.</p>
+                        <p class="mt-4">"여기서 딱 기다려. 백신 챙겨서 바로 내려간다. 우리 아직 11층이야. 내려갈 힘 아껴둬."</p>
+                    </div>
+
+                    <div id="act-3" class="treatment-content hidden">
+                        <p>강민의 단독 미션. 연구실에서 백신을 확보하지만, 돌아오는 길에 복부에 철근이 박히고 다리 뼈가 으스러지는 중상을 입는다.</p>
+                        <p class="mt-4">벽을 짚고 서기도 힘든 강민. 그는 창밖으로 까마득하게 보이는 1층 바닥을 내려다본다.</p>
+                        <p class="mt-4 font-mono text-red-600">"...하강 경로 확보 불가. 현재 전투력으로 생존 확률 0%."</p>
+                        <p class="mt-4">그는 피 묻은 바닥을 기어서 태식이 있는 냉동고로 향한다. 그의 머릿속 계산기는 슬프지만 명확한 답을 내놓는다.</p>
+                    </div>
+
+                    <div id="act-4" class="treatment-content hidden">
+                        <p class="mb-4">냉동고 앞. 강민이 해동 버튼을 누른다. 태식이 튀어나와 강민을 덮친다. 태식의 환각(비행기 태우기 놀이)과 현실(교살)이 교차한다.</p>
+                        
+                        <!-- Interactive Viewpoint Switcher -->
+                        <div class="flex space-x-4 mb-6">
+                            <button id="view-taesik" class="flex-1 p-3 rounded-md font-semibold bg-amber-500 text-white shadow">태식의 시점 (환각)</button>
+                            <button id="view-kangmin" class="flex-1 p-3 rounded-md font-semibold bg-blue-600 text-white shadow">강민의 시점 (현실)</button>
+                        </div>
+
+                        <div id="viewpoint-container" class="p-6 rounded-lg transition-all duration-500">
+                            <div id="viewpoint-taesik-content" class="hidden">
+                                <h4 class="text-xl font-bold text-amber-900">[태식의 시점 - 행복한 놀이]</h4>
+                                <p class="mt-2 text-amber-800">"형아! 높이 높이! 더 빨리!" 태식은 동생(강민)을 안고 신나게 뛰어논다.</p>
+                            </div>
+                            <div id="viewpoint-kangmin-content">
+                                <h4 class="text-xl font-bold text-blue-900">[현실 - 냉철한 계산]</h4>
+                                <p class="mt-2 text-blue-800">강민은 마지막 힘을 짜내 백신을 주입한다. '나는 못 내려가. 네가 가지고 가야 해.'</p>
+                            </div>
+                        </div>
+                        
+                        <p class="mt-6">강민은 숨을 거두며 미소 짓는다. <strong>"태식아... 이게 가장... 효율적인... 결론이야..."</strong></p>
+                        <p class="mt-4">백신이 돌고 정신이 든 태식. 자신의 손에 죽어있는 강민과 <strong>[탈출 최적 경로: 정면 돌파]</strong> 쪽지를 발견한다.</p>
+                        <p class="mt-4 text-lg font-bold">태식은 짐승 같은 포효를 내지르며 강민의 시신을 등 뒤에 결박한다. 그리고 11층에서 1층을 향해, 좀비들이 득실거리는 계단으로 '분노의 질주'를 시작한다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-8 text-slate-500 border-t border-slate-200 mt-16">
+        <p>인터랙티브 기획서: 88 (EIGHTY-EIGHT)</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Character Toggles
+            const charToggles = document.querySelectorAll('.character-toggle');
+            charToggles.forEach(button => {
+                button.addEventListener('click', () => {
+                    const target = document.getElementById(button.dataset.target);
+                    target.classList.toggle('hidden');
+                    button.innerHTML = target.classList.contains('hidden') ? '상세 설정 더보기 &rarr;' : '숨기기 &larr;';
+                });
+            });
+
+            // Plot Toggles
+            const plotToggles = document.querySelectorAll('.plot-toggle');
+            plotToggles.forEach(h3 => {
+                h3.addEventListener('click', () => {
+                    const target = document.getElementById(h3.dataset.target);
+                    target.classList.toggle('hidden');
+                });
+            });
+
+            // Treatment Tabs
+            const treatmentBtns = document.querySelectorAll('.treatment-btn');
+            const treatmentContents = document.querySelectorAll('.treatment-content');
+            treatmentBtns.forEach(button => {
+                button.addEventListener('click', () => {
+                    treatmentBtns.forEach(btn => btn.classList.remove('active'));
+                    treatmentContents.forEach(content => content.classList.add('hidden'));
+                    button.classList.add('active');
+                    document.getElementById(button.dataset.act).classList.remove('hidden');
+                });
+            });
+
+            // Act 4 Viewpoint Switcher
+            const viewTaesikBtn = document.getElementById('view-taesik');
+            const viewKangminBtn = document.getElementById('view-kangmin');
+            const container = document.getElementById('viewpoint-container');
+            const taesikContent = document.getElementById('viewpoint-taesik-content');
+            const kangminContent = document.getElementById('viewpoint-kangmin-content');
+            
+            if (viewTaesikBtn) {
+                // Set initial state for Act 4
+                container.classList.add('bg-blue-100');
+                kangminContent.classList.remove('hidden');
+                taesikContent.classList.add('hidden');
+
+                viewTaesikBtn.addEventListener('click', () => {
+                    container.classList.remove('bg-blue-100');
+                    container.classList.add('bg-amber-100');
+                    kangminContent.classList.add('hidden');
+                    taesikContent.classList.remove('hidden');
+                });
+                
+                viewKangminBtn.addEventListener('click', () => {
+                    container.classList.remove('bg-amber-100');
+                    container.classList.add('bg-blue-100');
+                    kangminContent.classList.remove('hidden');
+                    taesikContent.classList.add('hidden');
+                });
+            }
+
+            // Active Nav Link Scrolling
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 80) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
